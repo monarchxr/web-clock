@@ -15,7 +15,7 @@ class Timer {
   initializeElements() {
     this.minutesDisplay = document.getElementById('minutes')
     this.secondsDisplay = document.getElementById('seconds')
-    this.millisecondsDisplay = document.getElementById('milliseconds')
+    // this.millisecondsDisplay = document.getElementById('milliseconds')
     this.progressFill = document.getElementById('progressFill')
     this.startBtn = document.getElementById('startBtn')
     this.pauseBtn = document.getElementById('pauseBtn')
@@ -143,11 +143,11 @@ class Timer {
     this.secondsDisplay.textContent = seconds.toString().padStart(2, '0')
 
     // Update milliseconds display (showing countdown effect)
-    if (this.isRunning) {
-      this.millisecondsDisplay.textContent = '00'
-    } else {
-      this.millisecondsDisplay.textContent = '00'
-    }
+    // if (this.isRunning) {
+    //   this.millisecondsDisplay.textContent = '00'
+    // } else {
+    //   this.millisecondsDisplay.textContent = '00'
+    // }
   }
 
   updateProgress() {
@@ -219,15 +219,6 @@ document.addEventListener('DOMContentLoaded', () => {
         break
     }
   })
-
-  // Add visual feedback for keyboard shortcuts
-  const shortcutsInfo = document.createElement('div')
-  shortcutsInfo.innerHTML = `
-        <div style="margin-top: 20px; font-size: 0.9rem; color: #666;">
-            <strong>Shortcuts:</strong> Space (Start/Pause), Ctrl+R (Reset)
-        </div>
-    `
-  document.querySelector('.timer-card').appendChild(shortcutsInfo)
 })
 
 // Service Worker for offline support (optional)
