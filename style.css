@@ -28,15 +28,6 @@ body {
   position: relative;
 }
 
-.title {
-  font-size: 2.5rem;
-  text-align: center;
-  margin-bottom: 30px;
-  text-transform: uppercase;
-  letter-spacing: 2px;
-  color: #000;
-}
-
 .timer-display {
   background-color: #ffeb3b;
   border: 5px solid #000;
@@ -389,7 +380,7 @@ kbd {
 .footer-credit {
   font-size: 0.9rem;
   color: #666;
-  display: none;
+  text-align: left;
 }
 
 .footer-credit a {
@@ -399,18 +390,10 @@ kbd {
   transition: color 0.2s;
 }
 
-.footer-credit a:hover {
-  color: #00e5ff;
-}
-
 /* Responsive Design */
 @media (max-width: 600px) {
   .timer-card {
     padding: 25px;
-  }
-
-  .title {
-    font-size: 1.8rem;
   }
 
   .time {

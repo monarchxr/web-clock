@@ -304,6 +304,13 @@ document.addEventListener('DOMContentLoaded', () => {
       return
     }
 
+    // Reset shortcut
+    if ((e.ctrlKey || e.metaKey) && e.code === 'Backspace') {
+      e.preventDefault()
+      timer.reset()
+      return
+    }
+
     // Other shortcuts
     switch (e.code) {
       case 'Space':
@@ -312,12 +319,6 @@ document.addEventListener('DOMContentLoaded', () => {
           timer.pause()
         } else if (timer.timeLeft > 0) {
           timer.start()
-        }
-        break
-      case 'KeyR':
-        if (e.ctrlKey || e.metaKey) {
-          e.preventDefault()
-          timer.reset()
         }
         break
     }
