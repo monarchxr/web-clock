@@ -17,6 +17,7 @@ body {
 .container {
   width: 100%;
   max-width: 600px;
+  position: relative;
 }
 
 .timer-card {
@@ -204,10 +205,202 @@ body {
   border-right: 4px solid #000;
 }
 
-footer {
+.volume-control {
   margin-top: 25px;
+  margin-bottom: 25px;
+}
+
+.volume-label {
+  display: block;
+  font-size: 1rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+  color: #000;
+}
+
+.volume-slider-container {
+  display: flex;
+  align-items: center;
+  gap: 15px;
   background-color: #fff;
+  border: 4px solid #000;
+  padding: 15px 20px;
+  box-shadow: 5px 5px 0 #000;
+}
+
+.volume-slider {
+  flex: 1;
+  height: 8px;
+  background: #e0e0e0;
+  border-radius: 0;
+  outline: none;
+  -webkit-appearance: none;
+  appearance: none;
+  cursor: pointer;
+}
+
+.volume-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  background: #00e5ff;
+  border: 4px solid #000;
+  cursor: pointer;
+  box-shadow: 2px 2px 0 #000;
+  transition: all 0.1s;
+}
+
+.volume-slider::-webkit-slider-thumb:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0 #000;
+}
+
+.volume-slider::-webkit-slider-thumb:active {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0 #000;
+}
+
+.volume-slider::-moz-range-thumb {
+  width: 24px;
+  height: 24px;
+  background: #00e5ff;
+  border: 4px solid #000;
+  cursor: pointer;
+  box-shadow: 2px 2px 0 #000;
+  border-radius: 0;
+  transition: all 0.1s;
+}
+
+.volume-slider::-moz-range-thumb:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0 #000;
+}
+
+.volume-slider::-moz-range-thumb:active {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0 #000;
+}
+
+.volume-value {
+  font-size: 1rem;
+  font-weight: 900;
+  color: #000;
+  min-width: 50px;
   text-align: center;
+  font-family: 'Share Tech Mono', monospace;
+}
+
+.mute-buttons {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+  margin-top: 15px;
+}
+
+.mute-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background-color: #fff;
+  border: 4px solid #000;
+  padding: 12px 15px;
+  font-size: 0.9rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.1s;
+  box-shadow: 5px 5px 0 #000;
+}
+
+.mute-btn:hover {
+  transform: translate(2px, 2px);
+  box-shadow: 3px 3px 0 #000;
+}
+
+.mute-btn:active {
+  transform: translate(5px, 5px);
+  box-shadow: 0 0 0 #000;
+}
+
+.mute-btn.muted {
+  background-color: #f44336;
+  color: #fff;
+}
+
+.mute-icon {
+  font-size: 1.2rem;
+  display: inline-block;
+}
+
+.mute-text {
+  font-family: 'Arial Black', 'Arial Bold', sans-serif;
+}
+
+footer {
+  text-align: center;
+  position: absolute;
+  top: 0;
+  left: 100%;
+  margin-left: 40px;
+}
+
+.keyboard-hints {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 15px;
+  font-size: 0.85rem;
+  /* color: #666; */
+}
+
+.hint-row {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+}
+
+.hint-text {
+  /* color: #666; */
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+
+kbd {
+  display: inline-block;
+  padding: 4px 8px;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.85rem;
+  font-weight: 900;
+  line-height: 1;
+  color: #666;
+  background-color: #f0f0f0;
+  border: 1px solid #666;
+  border-radius: 4px;
+  box-shadow: 0 1px 0 #666, inset 0 -1px 0 rgba(0, 0, 0, 0.1);
+  min-width: 24px;
+  text-align: center;
+}
+
+.footer-credit {
+  font-size: 0.9rem;
+  color: #666;
+  display: none;
+}
+
+.footer-credit a {
+  color: #000;
+  text-decoration: none;
+  font-weight: 900;
+  transition: color 0.2s;
+}
+
+.footer-credit a:hover {
+  color: #00e5ff;
 }
 
 /* Responsive Design */
@@ -238,5 +431,32 @@ footer {
 
   .control-buttons {
     grid-template-columns: 1fr;
+  }
+
+  .volume-slider-container {
+    padding: 12px 15px;
+  }
+
+  .mute-buttons {
+    grid-template-columns: 1fr;
+  }
+
+  .keyboard-hints {
+    font-size: 0.75rem;
+    gap: 6px;
+  }
+
+  .hint-row {
+    gap: 8px;
+  }
+
+  .hint-text {
+    font-size: 0.8rem;
+  }
+
+  kbd {
+    font-size: 0.75rem;
+    padding: 3px 6px;
+    min-width: 20px;
   }
 }

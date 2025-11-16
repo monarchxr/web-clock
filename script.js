@@ -6,10 +6,16 @@ class Timer {
     this.interval = null
     this.tickAudio = new Audio('tick-sound.wav')
     this.completionAudio = new Audio('homecoming.mp3')
+    this.volume = 1 // Default volume (100%)
+    this.tickMuted = false
+    this.completionMuted = false
+    this.tickSavedVolume = 1
+    this.completionSavedVolume = 1
 
     this.initializeElements()
     this.bindEvents()
     this.updateDisplay()
+    this.setVolume(this.volume)
   }
 
   initializeElements() {
@@ -23,6 +29,10 @@ class Timer {
     this.customMinutesInput = document.getElementById('customMinutes')
     this.customSecondsInput = document.getElementById('customSeconds')
     this.setCustomTimeBtn = document.getElementById('setCustomTime')
+    this.volumeSlider = document.getElementById('volumeSlider')
+    this.volumeValue = document.getElementById('volumeValue')
+    this.toggleTickMuteBtn = document.getElementById('toggleTickMute')
+    this.toggleCompletionMuteBtn = document.getElementById('toggleCompletionMute')
   }
 
   bindEvents() {
@@ -53,6 +63,16 @@ class Timer {
     // Audio preloading
     this.tickAudio.load()
     this.completionAudio.load()
+
+    // Volume control
+    this.volumeSlider.addEventListener('input', (e) => {
+      const volume = parseInt(e.target.value) / 100
+      this.setVolume(volume)
+    })
+
+    // Mute buttons
+    this.toggleTickMuteBtn.addEventListener('click', () => this.toggleTickMute())
+    this.toggleCompletionMuteBtn.addEventListener('click', () => this.toggleCompletionMute())
   }
 
   setTime(seconds) {
@@ -191,6 +211,60 @@ class Timer {
     const remainingSeconds = seconds % 60
     return `${minutes.toString().padStart(2, '0')}:${remainingSeconds.toString().padStart(2, '0')}`
   }
+
+  setVolume(volume) {
+    this.volume = volume
+    // Only set volume if not muted, otherwise save it
+    if (!this.tickMuted) {
+      this.tickAudio.volume = volume
+      this.tickSavedVolume = volume
+    } else {
+      this.tickSavedVolume = volume
+    }
+
+    if (!this.completionMuted) {
+      this.completionAudio.volume = volume
+      this.completionSavedVolume = volume
+    } else {
+      this.completionSavedVolume = volume
+    }
+
+    this.volumeValue.textContent = `${Math.round(volume * 100)}%`
+    this.volumeSlider.value = Math.round(volume * 100)
+  }
+
+  toggleTickMute() {
+    this.tickMuted = !this.tickMuted
+    if (this.tickMuted) {
+      this.tickSavedVolume = this.tickAudio.volume
+      this.tickAudio.volume = 0
+      this.toggleTickMuteBtn.classList.add('muted')
+      this.toggleTickMuteBtn.querySelector('.mute-icon').textContent = '🔇'
+    } else {
+      this.tickAudio.volume = this.tickSavedVolume || this.volume
+      this.toggleTickMuteBtn.classList.remove('muted')
+      this.toggleTickMuteBtn.querySelector('.mute-icon').textContent = '🔊'
+    }
+  }
+
+  toggleCompletionMute() {
+    this.completionMuted = !this.completionMuted
+    if (this.completionMuted) {
+      this.completionSavedVolume = this.completionAudio.volume
+      this.completionAudio.volume = 0
+      this.toggleCompletionMuteBtn.classList.add('muted')
+      this.toggleCompletionMuteBtn.querySelector('.mute-icon').textContent = '🔇'
+    } else {
+      this.completionAudio.volume = this.completionSavedVolume || this.volume
+      this.toggleCompletionMuteBtn.classList.remove('muted')
+      this.toggleCompletionMuteBtn.querySelector('.mute-icon').textContent = '🔊'
+    }
+  }
+
+  adjustVolume(delta) {
+    const newVolume = Math.max(0, Math.min(1, this.volume + delta))
+    this.setVolume(newVolume)
+  }
 }
 
 // Initialize timer when DOM is loaded
@@ -202,6 +276,35 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Add some additional features
   document.addEventListener('keydown', (e) => {
+    // Volume control shortcuts
+    if ((e.ctrlKey || e.metaKey) && !e.shiftKey && (e.code === 'ArrowLeft' || e.code === 'ArrowRight')) {
+      e.preventDefault()
+      const delta = e.code === 'ArrowLeft' ? -0.02 : 0.02 // 2%
+      timer.adjustVolume(delta)
+      return
+    }
+
+    if ((e.ctrlKey || e.metaKey) && e.shiftKey && (e.code === 'ArrowLeft' || e.code === 'ArrowRight')) {
+      e.preventDefault()
+      const delta = e.code === 'ArrowLeft' ? -0.1 : 0.1 // 10%
+      timer.adjustVolume(delta)
+      return
+    }
+
+    // Mute shortcuts
+    if ((e.ctrlKey || e.metaKey) && !e.shiftKey && e.code === 'KeyM') {
+      e.preventDefault()
+      timer.toggleTickMute()
+      return
+    }
+
+    if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.code === 'KeyM') {
+      e.preventDefault()
+      timer.toggleCompletionMute()
+      return
+    }
+
+    // Other shortcuts
     switch (e.code) {
       case 'Space':
         e.preventDefault()

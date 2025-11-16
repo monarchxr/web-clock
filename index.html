@@ -41,9 +41,55 @@
             <div class="progress-fill" id="progressFill"></div>
           </div>
         </div>
+
+        <div class="volume-control">
+          <label for="volumeSlider" class="volume-label">Volume</label>
+          <div class="volume-slider-container">
+            <input type="range" id="volumeSlider" class="volume-slider" min="0" max="100" value="100" />
+            <span id="volumeValue" class="volume-value">100%</span>
+          </div>
+          <div class="mute-buttons">
+            <button id="toggleTickMute" class="mute-btn" title="Toggle Tick Sound">
+              <span class="mute-icon">🔊</span>
+              <span class="mute-text">Tick Sound</span>
+            </button>
+            <button id="toggleCompletionMute" class="mute-btn" title="Toggle Completion Audio">
+              <span class="mute-icon">🔊</span>
+              <span class="mute-text">Completion</span>
+            </button>
+          </div>
+        </div>
+
         <footer>
-          <!-- <strong>Shortcuts:</strong> Space (Start/Pause), Ctrl+R (Reset) Made with vibe by -->
-          Made with vibe by <a href="https://github.com/faridreaming" target="_blank">@faridreaming</a>
+          <div class="keyboard-hints">
+            <div class="hint-row">
+              <kbd>Space</kbd>
+              <span class="hint-text">Start/Pause</span>
+            </div>
+            <div class="hint-row">
+              <kbd>Ctrl</kbd> + <kbd>R</kbd>
+              <span class="hint-text">Reset</span>
+            </div>
+            <div class="hint-row">
+              <kbd>Ctrl</kbd> + <kbd>←</kbd>/<kbd>→</kbd>
+              <span class="hint-text">Vol ±2%</span>
+            </div>
+            <div class="hint-row">
+              <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>←</kbd>/<kbd>→</kbd>
+              <span class="hint-text">Vol ±10%</span>
+            </div>
+            <div class="hint-row">
+              <kbd>Ctrl</kbd> + <kbd>M</kbd>
+              <span class="hint-text">Mute Tick</span>
+            </div>
+            <div class="hint-row">
+              <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>M</kbd>
+              <span class="hint-text">Mute Completion</span>
+            </div>
+          </div>
+          <div class="footer-credit">
+            Made with vibe by <a href="https://github.com/faridreaming" target="_blank">@faridreaming</a>
+          </div>
         </footer>
       </div>
     </div>
