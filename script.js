@@ -313,7 +313,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Other shortcuts
     switch (e.code) {
-      case 'Space':
+      case 'Enter':
+        if(document.activeElement instanceof HTMLInputElement){
+          return
+        }
+
         e.preventDefault()
         if (timer.isRunning) {
           timer.pause()
